@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NepalRain GEE | Precipitation Analysis of Nepal (1991–2025)</title>
+  <meta name="description" content="NepalRain GEE: Spatio-temporal analysis of precipitation, anomalies and terrain controls over Nepal using CHIRPS, SRTM, ERA5-Land and MODIS on Google Earth Engine. By Charan Bhattarai.">
+  <meta name="author" content="Charan Bhattarai">
+  <meta property="og:title" content="NepalRain GEE: Precipitation Analysis of Nepal">
+  <meta property="og:description" content="Annual rainfall, anomalies, trends, seasons and terrain relations for Nepal using Google Earth Engine.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#top" class="brand"><img src="assets/img/favicon.svg" alt="" width="28" height="28"><span>NepalRain<b>GEE</b></span></a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="nav-links">
+        <a href="#features">Features</a>
+        <a href="#data">Data</a>
+        <a href="#method">Method</a>
+        <a href="#code">Code</a>
+        <a href="#run">Run it</a>
+        <a href="#author">Author</a>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Switch colour theme">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <p class="eyebrow">Google Earth Engine · Remote Sensing · Climate</p>
+        <h1>Spatio-Temporal Analysis of <span class="grad">Precipitation, Anomalies and Terrain Controls</span> over Nepal</h1>
+        <p class="lead">A reproducible Google Earth Engine workflow that turns CHIRPS rainfall, SRTM terrain, ERA5-Land temperature, MODIS vegetation and ESA land cover into maps, charts and district statistics for Nepal (1991–2025).</p>
+        <div class="cta">
+          <a class="btn primary" data-link="script" href="#code">View GEE script</a>
+          <a class="btn" data-link="repo" href="#">GitHub repository</a>
+          <a class="btn ghost" data-link="app" href="#run" id="app-btn">Launch GEE app</a>
+        </div>
+        <ul class="stats">
+          <li><strong>1991–2020</strong><span>Climate baseline</span></li>
+          <li><strong>2020–2025</strong><span>Study period</span></li>
+          <li><strong>75</strong><span>Districts analysed</span></li>
+          <li><strong>7</strong><span>Open datasets</span></li>
+        </ul>
+      </div>
+      <div class="hero-bg" aria-hidden="true"></div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <h2>What the workflow produces</h2>
+        <p class="sub">Everything runs in the browser inside the Earth Engine Code Editor. No downloads, no local setup.</p>
+        <div class="grid cards">
+          <article class="card"><h3>🌧 Annual rainfall</h3><p>Yearly totals for 2020–2025 with a corrected date filter that includes 31 December.</p></article>
+          <article class="card"><h3>📉 Anomalies &amp; drought</h3><p>Percent departure and standardised z-score against the 1991–2020 baseline.</p></article>
+          <article class="card"><h3>📈 Long-term trend</h3><p>Pixel-wise Sen's slope of annual rainfall from 1991 to 2025 (mm per year).</p></article>
+          <article class="card"><h3>🌦 Seasonality</h3><p>Pre-monsoon, monsoon, post-monsoon and winter totals plus monsoon share.</p></article>
+          <article class="card"><h3>⛈ Extremes</h3><p>Wet days, heavy-rain days (≥ 50 mm) and maximum daily rainfall.</p></article>
+          <article class="card"><h3>⛰ Terrain relations</h3><p>Rainfall versus elevation, ecological zone (Terai, Hills, High Mountain) and slope.</p></article>
+          <article class="card"><h3>🌿 Vegetation &amp; land cover</h3><p>Rainfall–NDVI relation and rainfall by ESA WorldCover class.</p></article>
+          <article class="card"><h3>🏘 District statistics</h3><p>Rainfall, anomaly, trend, elevation and population for 75 districts, exportable as CSV.</p></article>
+          <article class="card"><h3>🖱 Click inspector</h3><p>Click any point to see elevation, mean rainfall, latest anomaly and a monthly chart.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="data" class="section alt">
+      <div class="container">
+        <h2>Datasets</h2>
+        <p class="sub">All datasets are open and served from the Earth Engine public catalogue.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Dataset</th><th>Variable</th><th>Resolution</th><th>Earth Engine ID</th></tr></thead>
+            <tbody>
+              <tr><td>CHIRPS Daily</td><td>Precipitation</td><td>~5.5 km, daily</td><td><code>UCSB-CHG/CHIRPS/DAILY</code></td></tr>
+              <tr><td>SRTM</td><td>Elevation, slope</td><td>30 m</td><td><code>USGS/SRTMGL1_003</code></td></tr>
+              <tr><td>ERA5-Land Monthly</td><td>2 m air temperature</td><td>~11 km, monthly</td><td><code>ECMWF/ERA5_LAND/MONTHLY_AGGR</code></td></tr>
+              <tr><td>MODIS MOD13A2</td><td>NDVI</td><td>1 km, 16-day</td><td><code>MODIS/061/MOD13A2</code></td></tr>
+              <tr><td>ESA WorldCover v200</td><td>Land cover</td><td>10 m</td><td><code>ESA/WorldCover/v200</code></td></tr>
+              <tr><td>GPWv4.11</td><td>Population count (2020)</td><td>~1 km</td><td><code>CIESIN/GPWv411/GPW_Population_Count</code></td></tr>
+              <tr><td>FAO GAUL 2015</td><td>District boundaries</td><td>Level 2</td><td><code>FAO/GAUL/2015/level2</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="section">
+      <div class="container">
+        <h2>Method in five steps</h2>
+        <ol class="steps">
+          <li><h3>Aggregate</h3><p>Daily CHIRPS is summed into annual, monthly and seasonal totals over the Nepal boundary.</p></li>
+          <li><h3>Benchmark</h3><p>A 30-year baseline (1991–2020) gives each pixel a mean and standard deviation.</p></li>
+          <li><h3>Compare</h3><p>Each year is expressed as a percent anomaly and a z-score; Sen's slope captures the trend.</p></li>
+          <li><h3>Relate</h3><p>Rainfall is correlated with elevation, NDVI, temperature, zone and land cover on the CHIRPS grid.</p></li>
+          <li><h3>Summarise</h3><p>Results are reduced to districts, charted and exported as CSV and GeoTIFF.</p></li>
+        </ol>
+        <div class="note"><strong>Note:</strong> the rainfall–slope hazard layer is a simple screening proxy and has not been validated against landslide inventories.</div>
+      </div>
+    </section>
+
+    <section id="code" class="section alt">
+      <div class="container">
+        <h2>Source code</h2>
+        <p class="sub">Copy the script into the <a href="https://code.earthengine.google.com/" target="_blank" rel="noopener">Earth Engine Code Editor</a> and press <em>Run</em>.</p>
+        <div class="code-bar">
+          <span>nepal_precipitation_analysis.js</span>
+          <div><button class="btn small" id="copy-code">Copy</button> <a class="btn small ghost" id="raw-link" href="#" target="_blank" rel="noopener">Raw</a></div>
+        </div>
+        <pre class="code" id="code-view" tabindex="0"><code>Loading script…</code></pre>
+      </div>
+    </section>
+
+    <section id="run" class="section">
+      <div class="container narrow">
+        <h2>Run it yourself</h2>
+        <ol class="run">
+          <li>Sign in at <a href="https://code.earthengine.google.com/" target="_blank" rel="noopener">code.earthengine.google.com</a>.</li>
+          <li>Upload your Nepal boundary as an asset, or replace the first line with your own asset path.</li>
+          <li>Create a new script, paste the code and click <strong>Run</strong>.</li>
+          <li>Toggle layers in the <em>Layers</em> menu and read charts in the <em>Console</em>.</li>
+          <li>Open the <em>Tasks</em> tab to export CSV and GeoTIFF files to Google Drive.</li>
+        </ol>
+        <p class="muted">To share a live version, publish the script as an Earth Engine App and add its URL to <code>geeAppUrl</code> in <code>docs/assets/js/main.js</code>.</p>
+      </div>
+    </section>
+
+    <section id="author" class="section alt">
+      <div class="container narrow author">
+        <div class="avatar" aria-hidden="true">CB</div>
+        <div>
+          <h2>Author</h2>
+          <h3>Charan Bhattarai</h3>
+          <p>Developer of the NepalRain GEE workflow, working with remote sensing, climate data and geospatial analysis for Nepal.</p>
+          <p><a data-link="profile" href="#" target="_blank" rel="noopener">GitHub profile</a> · <a data-link="issues" href="#" target="_blank" rel="noopener">Report an issue</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Charan Bhattarai · Released under the MIT License.</p>
+      <p class="muted">Rainfall data: CHIRPS (Funk et al., 2015, <em>Scientific Data</em>). Built with Google Earth Engine.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
