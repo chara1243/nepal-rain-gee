@@ -113,7 +113,7 @@ python3 -m http.server 8000
 
 If you use this work, please cite:
 
-> Bhattarai, C. (2026). *NepalRain GEE: Spatio-Temporal Analysis of Precipitation, Anomalies and Terrain Controls over Nepal using Google Earth Engine*. GitHub repository. https://github.com/YOUR_GITHUB_USERNAME/nepal-rain-gee
+> Bhattarai, C. (2026). *NepalRain GEE: Spatio-Temporal Analysis of Precipitation, Anomalies and Terrain Controls over Nepal using Google Earth Engine*. GitHub repository. https://github.com/chara1243/nepal-rain-gee
 
 CHIRPS: Funk, C. et al. (2015). The climate hazards infrared precipitation with stations, a new environmental record for monitoring extremes. *Scientific Data*, 2, 150066.
 
