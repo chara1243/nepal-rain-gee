@@ -6,9 +6,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Google Earth Engine](https://img.shields.io/badge/Google-Earth%20Engine-4285F4?logo=google-earth&logoColor=white)](https://earthengine.google.com/)
-[![Deploy](https://github.com/YOUR_GITHUB_USERNAME/nepal-rain-gee/actions/workflows/pages.yml/badge.svg)](https://github.com/YOUR_GITHUB_USERNAME/nepal-rain-gee/actions/workflows/pages.yml)
+[![Deploy](https://github.com/chara1243/nepal-rain-gee/actions/workflows/pages.yml/badge.svg)](https://github.com/YOUR_GITHUB_USERNAME/nepal-rain-gee/actions/workflows/pages.yml)
 
-**Live site:** https://YOUR_GITHUB_USERNAME.github.io/nepal-rain-gee/
+**Live site:** https://chara1243.github.io/nepal-rain-gee/
 
 </div>
 
