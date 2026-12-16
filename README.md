@@ -57,9 +57,9 @@ nepal-rain-gee/
 │   ├── .nojekyll
 │   └── assets/
 │       ├── css/style.css
-│       ├── js/main.js                    # edit CONFIG here
+│       ├── js/main.js                    
 │       └── img/favicon.svg
-├── .github/workflows/pages.yml           # auto-deploy to GitHub Pages
+├── .github/workflows/pages.yml        
 ├── CITATION.cff
 ├── LICENSE
 ├── .gitignore
