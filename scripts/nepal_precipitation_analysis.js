@@ -28,7 +28,7 @@
  ******************************************************************************/
 
 // ============================ 1. SETTINGS ===================================
-var Neppr = 
+var Neppr = ee.FeatureCollection('projects/*****/assets/****');
 var nepal = Neppr.geometry();
 
 var START_YEAR = 2020;     // study period
