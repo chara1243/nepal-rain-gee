@@ -5,5 +5,5 @@ authors:
   - family-names: Bhattarai
     given-names: Charan
 license: MIT
-repository-code: "https://github.com/YOUR_GITHUB_USERNAME/nepal-rain-gee"
+repository-code: "https://github.com/chara1243/nepal-rain-gee"
 keywords: [Nepal, precipitation, CHIRPS, Google Earth Engine, remote sensing, climate]
