@@ -66,42 +66,6 @@ nepal-rain-gee/
 └── README.md
 ```
 
-## Quick start
-
-1. Open the [Earth Engine Code Editor](https://code.earthengine.google.com/) and sign in.
-2. Upload a Nepal boundary as an asset, or point the first line of the script to your own:
-   ```js
-   var Neppr = ee.FeatureCollection('projects/mygeepr/assets/Nepal');
-   ```
-3. Copy `scripts/nepal_precipitation_analysis.js` into a new script.
-4. Click **Run**. Toggle layers in the *Layers* menu and read charts in the *Console*.
-5. Use the *Tasks* tab to export the district CSV and the mean-rainfall GeoTIFF to Google Drive.
-
-### Settings you can change
-
-```js
-var START_YEAR = 2020;   // study period
-var END_YEAR   = 2025;
-var BASE_START = 1991;   // baseline period
-var BASE_END   = 2020;
-```
-
-## Deploying the website
-
-The site in `docs/` deploys automatically with GitHub Actions on every push to `main`.
-
-1. Edit `CONFIG` in `docs/assets/js/main.js` (GitHub username, optional Earth Engine App URL).
-2. Push to GitHub.
-3. In the repository go to **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-4. Your site appears at `https://<username>.github.io/nepal-rain-gee/`.
-
-Preview locally from the repository root:
-
-```bash
-python3 -m http.server 8000
-# open http://localhost:8000/docs/
-```
-
 ## Limitations
 
 - CHIRPS blends satellite and station data at ~5.5 km, so it smooths very local rainfall in steep terrain.
