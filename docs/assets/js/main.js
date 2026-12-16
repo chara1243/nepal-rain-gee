@@ -1,6 +1,6 @@
 /* NepalRain GEE: site behaviour. Edit CONFIG only. */
 const CONFIG = {
-  githubUser: "YOUR_GITHUB_USERNAME",   // <- change this
+  githubUser: "chara1243",   // <- change this
   repo: "nepal-rain-gee",
   branch: "main",
   geeAppUrl: ""                          // paste your published Earth Engine App URL (optional)
