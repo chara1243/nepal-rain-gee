@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "NepalRain GEE: Spatio-Temporal Analysis of Precipitation, Anomalies and Terrain Controls over Nepal using Google Earth Engine"
+authors:
+  - family-names: Bhattarai
+    given-names: Charan
+license: MIT
+repository-code: "https://github.com/YOUR_GITHUB_USERNAME/nepal-rain-gee"
+keywords: [Nepal, precipitation, CHIRPS, Google Earth Engine, remote sensing, climate]
