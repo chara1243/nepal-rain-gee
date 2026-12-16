@@ -4,7 +4,7 @@
  *
  * Author  : Charan Bhattarai
  * License : MIT
- * Repo    : https://github.com/YOUR_GITHUB_USERNAME/nepal-rain-gee
+
  * ----------------------------------------------------------------------------
  * Data used
  *   - CHIRPS Daily precipitation (rainfall, ~5.5 km)
@@ -28,7 +28,7 @@
  ******************************************************************************/
 
 // ============================ 1. SETTINGS ===================================
-var Neppr = ee.FeatureCollection('projects/mygeepr/assets/Nepal');
+var Neppr = 
 var nepal = Neppr.geometry();
 
 var START_YEAR = 2020;     // study period
